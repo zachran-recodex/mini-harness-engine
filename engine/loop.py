@@ -1,6 +1,6 @@
 import asyncio
 from typing import List, Dict
-from pydantic import BaseModel # Untuk validasi input alat
+from pydantic import BaseModel # For tool input validation
 
 class AgentEngine:
     def __init__(self, model_client, tools: Dict, middlewares: List):
@@ -12,24 +12,24 @@ class AgentEngine:
     async def run(self, user_query: str):
         self.messages.append({"role": "user", "content": user_query})
         
-        # Injeksi konteks awal (Context Engineering)
+        # Initial context injection (Context Engineering)
         for mw in self.middlewares:
             if hasattr(mw, 'pre_loop'):
                 await mw.pre_loop(self)
 
         while True:
-            # 1. Siklus Stream & Tool-Call
+            # 1. Stream & Tool-Call Cycle
             response = await self.client.chat(self.messages, tools=self.tools.values())
             
             if not response.tool_calls:
-                break # Model selesai bekerja
+                break # Model finished working
 
             for tool_call in response.tool_calls:
-                # 2. Eksekusi Middleware (Pencegahan Loop/Izin)
+                # 2. Middleware Execution (Loop Prevention/Permissions)
                 for mw in self.middlewares:
                     await mw.process_tool_call(tool_call, self)
 
-                # 3. Eksekusi Alat secara Paralel
+                # 3. Parallel Tool Execution
                 result = await self.tools[tool_call.name].execute(tool_call.args)
                 
                 self.messages.append({

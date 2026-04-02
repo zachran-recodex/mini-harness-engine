@@ -8,9 +8,9 @@ class LoopDetectionMiddleware:
             path = tool_call.args.get("path")
             self.file_edit_counts[path] = self.file_edit_counts.get(path, 0) + 1
             
-            # Jika AI mengedit file yang sama terlalu sering, beri peringatan
+            # If AI edits the same file too often, give a warning
             if self.file_edit_counts[path] >= self.max_edits:
                 engine.messages.append({
                     "role": "system", 
-                    "content": f"Peringatan: Anda telah mengedit {path} sebanyak {self.max_edits} kali. Tolong hentikan pengulangan dan pikirkan ulang strategi Anda."
+                    "content": f"Warning: You have edited {path} {self.max_edits} times. Please stop looping and rethink your strategy."
                 })

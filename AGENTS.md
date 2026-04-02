@@ -1,16 +1,16 @@
-# Panduan Agen (Harness Engineering 2026)
+# Agent Guidelines (Harness Engineering 2026)
 
-Repositori ini mengikuti standar desain *harness engineering* untuk operasi AI otonom.
+This repository follows the *harness engineering* design standards for autonomous AI operations.
 
-## Aturan Utama
-1. Agen harus menggunakan file dan direktori yang relevan dengan tugas yang diemban.
-2. Hindari *doom loops* selama pengeditan. Jika *LoopDetectionMiddleware* memberikan peringatan, hentikan, pikirkan ulang strategi, dan jangan paksa rute yang salah.
-3. Selalu pertimbangkan "Reasoning Sandwich": manfaatkan penalaran tingkat tinggi untuk perencanaan dan verifikasi, namun penalaran standar untuk implementasi biasa guna efisiensi.
-4. Gunakan direktori yang disediakan:
-    - `agents/`: Definisi sistem prompt
-    - `engine/`: Inti dari Agent Loop
-    - `middleware/`: Kontrol eksekusi
-    - `tools/`: Implementasi alat eksternal
+## Main Rules
+1. Agents must use files and directories relevant to the assigned task.
+2. Avoid *doom loops* during editing. If *LoopDetectionMiddleware* issues a warning, stop, rethink your strategy, and do not force the wrong path.
+3. Always consider the "Reasoning Sandwich": leverage high reasoning for planning and verification, but use standard reasoning for regular implementations to ensure efficiency.
+4. Use the provided directories:
+    - `agents/`: Prompt system definitions
+    - `engine/`: Core of the Agent Loop  
+    - `middleware/`: Execution controls
+    - `tools/`: External tool implementations
 
-## Tujuan
-- Memastikan agen memiliki kesadaran konteks yang mendalam agar pengambilan keputusannya akurat dan efisien.
+## Objective
+- Ensure the agent has deep context awareness so that its decision-making is accurate and efficient.

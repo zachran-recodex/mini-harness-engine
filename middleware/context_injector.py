@@ -2,24 +2,24 @@ import os
 
 class LocalContextMiddleware:
     async def pre_loop(self, engine):
-        # Memetakan struktur direktori (Directory Context)
+        # Map directory structure (Directory Context)
         tree = self._get_directory_tree()
         
-        # Membaca AGENTS.md sebagai pedoman utama
+        # Read AGENTS.md as the main guideline
         instructions = ""
         if os.path.exists("AGENTS.md"):
             with open("AGENTS.md", "r") as f:
                 instructions = f.read()
 
         context_prompt = f"""
-        STRUKTUR PROYEK:
+        PROJECT STRUCTURE:
         {tree}
         
-        PEDOMAN PROYEK (AGENTS.md):
+        PROJECT GUIDELINES (AGENTS.md):
         {instructions}
         """
         engine.messages.insert(0, {"role": "system", "content": context_prompt})
 
     def _get_directory_tree(self):
-        # Logika sederhana memetakan folder
+        # Simple logic to map folders
         return "src/, tests/, docs/..."
